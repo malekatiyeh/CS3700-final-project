@@ -4,7 +4,7 @@ INSERT INTO product (
     barcode,
     product_name,
     selling_price,
-    weighted_avg_cost,
+    unit_cost,
     quantity_in_stock,
     low_stock_threshold
 )
@@ -68,7 +68,7 @@ INSERT INTO receipt_item (
     barcode,
     quantity_purchased,
     selling_price_at_sale,
-    avg_cost_at_sale
+    unit_cost_at_sale
 )
 VALUES
     (1, '101', 2, 10.99, 7.9900),
