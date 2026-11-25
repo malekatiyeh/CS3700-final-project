@@ -6,12 +6,12 @@ CREATE TABLE product (
     barcode VARCHAR(30) PRIMARY KEY,
     product_name VARCHAR(100) NOT NULL,
     selling_price DECIMAL(10, 2) NOT NULL,
-    weighted_avg_cost DECIMAL(12, 4) NOT NULL,
+    unit_cost DECIMAL(10, 2) NOT NULL,
     quantity_in_stock INT NOT NULL DEFAULT 0,
     low_stock_threshold INT NOT NULL DEFAULT 0,
 
     CONSTRAINT chk_selling_price CHECK (selling_price >= 0),
-    CONSTRAINT chk_weighted_avg_cost CHECK (weighted_avg_cost >= 0),
+    CONSTRAINT chk_unit_cost CHECK (unit_cost >= 0),
     CONSTRAINT chk_quantity_in_stock CHECK (quantity_in_stock >= 0),
     CONSTRAINT chk_low_stock_threshold CHECK (low_stock_threshold >= 0)
 );
@@ -40,7 +40,7 @@ CREATE TABLE receipt_item (
     barcode VARCHAR(30) NOT NULL,
     quantity_purchased INT NOT NULL,
     selling_price_at_sale DECIMAL(10, 2) NOT NULL,
-    avg_cost_at_sale DECIMAL(12, 4) NOT NULL,
+    unit_cost_at_sale DECIMAL(10, 2) NOT NULL,
 
     PRIMARY KEY (receipt_id, barcode),
 
@@ -54,7 +54,7 @@ CREATE TABLE receipt_item (
 
     CONSTRAINT  chk_quantity_purchased CHECK (quantity_purchased > 0),
     CONSTRAINT  chk_selling_price_at_sale CHECK (selling_price_at_sale >= 0),
-    CONSTRAINT  chk_avg_cost_at_sale CHECK (avg_cost_at_sale >= 0)
+    CONSTRAINT  chk_unit_cost_at_sale CHECK (unit_cost_at_sale >= 0)
 );
 
 CREATE TABLE inventory_adjustment (
@@ -81,5 +81,23 @@ CREATE TABLE supplier (
     supplier_id INT PRIMARY KEY AUTO_INCREMENT,
     supplier_name VARCHAR(100) NOT NULL,
     supplier_phone VARCHAR(25) NOT NULL,
-    supplier_address VARCHAR(255),
+    supplier_address VARCHAR(255)
+);
+
+CREATE TABLE product_supplier (
+    barcode VARCHAR(30) NOT NULL,
+    supplier_id INT NOT NULL,
+    latest_supplier_cost DECIMAL(10, 2),
+
+    PRIMARY KEY (barcode, supplier_id),
+
+    CONSTRAINT fk_product_supplier_product
+        FOREIGN KEY (barcode)
+        REFERENCES product(barcode),
+
+    CONSTRAINT fk_product_supplier_supplier
+        FOREIGN KEY (supplier_id)
+        REFERENCES supplier(supplier_id),
+
+    CONSTRAINT chk_latest_supplier_cost CHECK (latest_supplier_cost >=0 )
 );
