@@ -4,7 +4,7 @@ INSERT INTO product (
     barcode,
     product_name,
     selling_price,
-    unit_cost,
+    weighted_avg_cost,
     quantity_in_stock,
     low_stock_threshold
 )
